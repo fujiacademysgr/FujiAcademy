@@ -1,0 +1,78 @@
+// This is a placeholder for the Prisma schema. 
+// In a real environment, you would run `npx prisma init`
+// But I will create the file directly.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model Admin {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  password  String
+  name      String
+  createdAt DateTime @default(now())
+}
+
+model Pendaftar {
+  id           String    @id @default(cuid())
+  namaLengkap  String
+  tempatLahir  String
+  tanggalLahir DateTime
+  jenisKelamin String
+  noHp         String
+  email        String
+  alamat       String
+  program      String
+  motivasi     String
+  fotoUrl      String?
+  status       String    @default("pending")
+  deletedAt    DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Program {
+  id         String   @id @default(cuid())
+  nama       String
+  deskripsi  String
+  durasi     String
+  biaya      Int
+  kurikulum  String
+  aktif      Boolean  @default(true)
+  updatedAt  DateTime @updatedAt
+}
+
+model Artikel {
+  id        String   @id @default(cuid())
+  judul     String
+  slug      String   @unique
+  kategori  String
+  thumbnail String?
+  konten    String
+  status    String   @default("draft")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Galeri {
+  id        String   @id @default(cuid())
+  url       String
+  altText   String
+  kategori  String
+  urutan    Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model SiteConfig {
+  id      String @id @default("singleton")
+  nama    String
+  alamat  String
+  telp    String
+  jamBuka String
+}
