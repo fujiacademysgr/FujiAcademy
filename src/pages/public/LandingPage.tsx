@@ -18,7 +18,7 @@ const StatItem = ({ value, suffix = '', label }: { value: number, suffix?: strin
           const end = value;
           const duration = 2000;
           const increment = end / (duration / 16);
-          
+
           const timer = setInterval(() => {
             start += increment;
             if (start >= end) {
@@ -54,7 +54,7 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
-      
+
       {/* Hero Section */}
       <section className="relative pt-20 pb-32 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -69,13 +69,13 @@ export default function LandingPage() {
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
                 </span>
-                <span>Pendaftaran Gelombang Baru Dibuka</span>
+                <span>Pendaftaran Bulan Mei Baru Dibuka</span>
               </div>
               <h1 className="text-5xl md:text-6xl font-bold text-text-dark leading-tight mb-8">
-                Wujudkan Karir Impian Anda di <span className="text-primary font-serif italic">Jepang</span>
+                Wujudkan Karir Impianmu di <span className="text-primary font-serif italic">Jepang</span>
               </h1>
               <p className="text-xl text-text-muted mb-10 leading-relaxed max-w-xl">
-                LPK Fuji Academy Bali Singaraja membantu Anda menguasai bahasa Jepang dan mendapatkan penempatan kerja resmi dengan gaji tinggi.
+                LPK Fuji Academy Bali Singaraja membantu kamu menguasai bahasa Jepang dan mendapatkan penempatan kerja resmi dengan gaji tinggi.
               </p>
               <div className="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
                 <Link
@@ -93,7 +93,7 @@ export default function LandingPage() {
                 </Link>
               </div>
             </motion.div>
-            
+
             <motion.div
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -102,14 +102,13 @@ export default function LandingPage() {
             >
               <div className="relative rounded-3xl overflow-hidden shadow-2xl">
                 <img
-                  src="https://picsum.photos/seed/japan-work/800/600"
-                  alt="Training at Fuji Academy"
+                  src="/herobg.png"
+                  alt="LPK Fuji Academy Training"
                   className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent"></div>
               </div>
-              
+
               {/* Floating Stats */}
               <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border border-gray-50 hidden md:block">
                 <div className="flex items-center space-x-4">
@@ -221,7 +220,7 @@ export default function LandingPage() {
             <h2 className="text-3xl md:text-4xl font-bold text-text-dark mb-6">Mengapa Memilih Fuji Academy?</h2>
             <p className="text-text-muted text-lg">Kami memberikan pendampingan penuh mulai dari nol hingga Anda menapakkan kaki di Jepang.</p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
               {
@@ -263,8 +262,8 @@ export default function LandingPage() {
           <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full translate-x-1/2 translate-y-1/2"></div>
         </div>
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
-          <h2 className="text-4xl font-bold text-white mb-8">Siap Memulai Karir Internasional Anda?</h2>
-          <p className="text-blue-100 text-xl mb-12">Konsultasi gratis sekarang dan temukan program yang paling sesuai untuk masa depan Anda.</p>
+          <h2 className="text-4xl font-bold text-white mb-8">Siap Memulai Karir di Jepang bersama Fuji Academy Singaraja?</h2>
+          <p className="text-blue-100 text-xl mb-12">Konsultasi gratis sekarang dan temukan program yang paling sesuai untuk masa depanmu!</p>
           <div className="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-6">
             <Link
               to="/pendaftaran"

@@ -4,21 +4,23 @@ import { BookOpen, Clock, CreditCard, CheckCircle2, Home, Utensils, Wind, Washin
 import { formatCurrency } from '../../lib/utils';
 import { Link } from 'react-router-dom';
 
-const ProgramCard = ({ 
-  title, 
-  duration, 
-  cost, 
-  badge, 
-  target, 
-  kurikulum, 
-  badgeColor = "bg-accent-cta" 
-}: { 
-  title: string, 
-  duration: string, 
-  cost: number, 
-  badge: string, 
-  target: string, 
+const ProgramCard = ({
+  title,
+  duration,
+  cost,
+  badge,
+  target,
+  kurikulum,
+  fasilitas,
+  badgeColor = "bg-accent-cta"
+}: {
+  title: string,
+  duration: string,
+  cost: number,
+  badge: string,
+  target: string,
   kurikulum: string[],
+  fasilitas: { icon: React.ReactNode, label: string }[],
   badgeColor?: string
 }) => {
   return (
@@ -42,7 +44,7 @@ const ProgramCard = ({
 
       {/* Body */}
       <div className="p-8 flex-1">
-        <div className="mb-8">
+        <div className="mb-6">
           <h4 className="font-bold text-text-dark mb-4 flex items-center">
             <Star size={18} className="text-primary mr-2" /> Kurikulum Pelatihan
           </h4>
@@ -56,21 +58,17 @@ const ProgramCard = ({
           </ul>
         </div>
 
-        <div className="border-t border-gray-50 pt-8">
+        <hr className="my-6 border-gray-100 -mx-8" />
+
+        <div className="">
           <h4 className="font-bold text-text-dark mb-4">Fasilitas Peserta:</h4>
           <div className="flex flex-wrap gap-4">
-            <div className="flex items-center bg-gray-50 px-3 py-2 rounded-xl text-xs text-text-muted border border-gray-100">
-              <Home size={14} className="mr-2 text-primary" /> Asrama/Mess
-            </div>
-            <div className="flex items-center bg-gray-50 px-3 py-2 rounded-xl text-xs text-text-muted border border-gray-100">
-              <Utensils size={14} className="mr-2 text-primary" /> Makan 3x Sehari
-            </div>
-            <div className="flex items-center bg-gray-50 px-3 py-2 rounded-xl text-xs text-text-muted border border-gray-100">
-              <Wind size={14} className="mr-2 text-primary" /> AC Kamar & Kelas
-            </div>
-            <div className="flex items-center bg-gray-50 px-3 py-2 rounded-xl text-xs text-text-muted border border-gray-100">
-              <WashingMachine size={14} className="mr-2 text-primary" /> Mesin Cuci
-            </div>
+            {fasilitas.map((item, idx) => (
+              <div key={idx} className="flex items-center bg-gray-50 px-3 py-2 rounded-xl text-xs text-text-muted border border-gray-100">
+                <span className="mr-2 text-primary">{item.icon}</span>
+                {item.label}
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -87,7 +85,7 @@ const ProgramCard = ({
             <p className="text-lg font-bold text-text-dark">{duration}</p>
           </div>
         </div>
-        <Link 
+        <Link
           to="/pendaftaran"
           className="w-full bg-accent-cta text-white py-4 rounded-2xl font-bold hover:bg-amber-600 transition-all shadow-lg shadow-amber-100 flex items-center justify-center"
         >
@@ -99,35 +97,44 @@ const ProgramCard = ({
 };
 
 export default function ProgramPage() {
-  const magangKurikulum = [
+  const commonKurikulum = [
     "Minna no Nihongo 1 & 2",
     "Irodori (bahasa Jepang kontekstual)",
     "Kaiwa (percakapan sehari-hari & kerja)",
     "Kanji N5 & N4",
     "Persiapan & ujian sertifikat JFT Basic A2",
     "Gratis interview sampai mendapatkan job",
-    "Jaminan pasti berangkat kerja ke Jepang",
-    "Kontrak kerja 3 tahun di Jepang"
+    "Jaminan pasti berangkat kerja ke Jepang"
+  ];
+
+  const magangKurikulum = [
+    ...commonKurikulum,
+    "Kontrak kerja 3 tahun di Jepang",
+    "Bantuan administrasi penuh hingga berangkat"
   ];
 
   const sswKurikulum = [
-    "Minna no Nihongo 1 & 2",
-    "Irodori (bahasa Jepang kontekstual)",
-    "Kaiwa (percakapan & komunikasi kerja)",
-    "Kanji N5 & N4",
-    "Persiapan & ujian sertifikat JFT Basic A2",
+    ...commonKurikulum,
     "Materi teknis sesuai bidang kerja khusus",
     "Ujian & sertifikat keahlian SSW",
-    "Gratis interview sampai mendapatkan job",
-    "Jaminan pasti berangkat kerja ke Jepang",
     "Kontrak kerja maksimal 5 tahun",
     "Bantuan administrasi penuh hingga berangkat"
   ];
 
+  const commonFasilitas = [
+    { icon: <Home size={14} />, label: "Asrama/Mess" },
+    { icon: <Utensils size={14} />, label: "Makan 3x Sehari" },
+    { icon: <Wind size={14} />, label: "AC Kamar & Kelas" },
+    { icon: <WashingMachine size={14} />, label: "Mesin Cuci" },
+  ];
+
+  const magangFasilitas = [...commonFasilitas];
+  const sswFasilitas = [...commonFasilitas];
+
   return (
     <div className="min-h-screen bg-white">
       <Navbar />
-      
+
       <section className="bg-secondary-bg py-20">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <h1 className="text-4xl md:text-5xl font-bold text-text-dark mb-6">Program Pelatihan Kami</h1>
@@ -140,21 +147,23 @@ export default function ProgramPage() {
       <section className="py-24">
         <div className="max-w-7xl mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-24">
-            <ProgramCard 
+            <ProgramCard
               title="Magang Kerja di Jepang (Ginou Jisshuusei)"
               duration="6 Bulan"
               cost={35000000}
               badge="Program Unggulan"
-              target="Lulusan SMA/SMK/D3/S1, usia 18–35 tahun"
+              target="Lulusan SMA/SMK/D3/S1, usia 18–29 tahun"
               kurikulum={magangKurikulum}
+              fasilitas={magangFasilitas}
             />
-            <ProgramCard 
+            <ProgramCard
               title="Specified Skilled Worker / SSW (Tokutei Ginou)"
               duration="6 Bulan"
               cost={35000000}
               badge="Kontrak Lebih Lama"
-              target="Lulusan SMA/SMK/D3/S1, usia 18–39 tahun"
+              target="Lulusan SMA/SMK/D3/S1, usia 18–29 tahun"
               kurikulum={sswKurikulum}
+              fasilitas={sswFasilitas}
               badgeColor="bg-blue-600"
             />
           </div>
@@ -192,8 +201,8 @@ export default function ProgramPage() {
                   </tr>
                   <tr>
                     <td className="p-6 font-bold text-text-dark bg-gray-50/50">Cocok Untuk</td>
-                    <td className="p-6 text-text-muted">Pemula, usia 18-35</td>
-                    <td className="p-6 text-text-muted">Ingin karir lama, usia 18-39</td>
+                    <td className="p-6 text-text-muted">Pemula, usia 18-29</td>
+                    <td className="p-6 text-text-muted">Ingin karir lama, usia 18-29</td>
                   </tr>
                 </tbody>
               </table>

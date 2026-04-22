@@ -27,14 +27,14 @@ async function main() {
       deskripsi: 'Program jalur klasik paling diminati untuk mendapatkan pengalaman kerja internasional dengan kontrak 3 tahun.',
       durasi: '6 bulan',
       biaya: 35000000,
-      kurikulum: 'Minna no Nihongo 1 & 2, Irodori, Kaiwa, Kanji N5 & N4, Persiapan JFT Basic A2, Gratis interview sampai job, Jaminan berangkat, Kontrak 3 tahun.',
+      kurikulum: 'Minna no Nihongo 1 & 2, Irodori, Kaiwa, Kanji N5 & N4, Persiapan JFT Basic A2, Gratis interview sampai job, Jaminan berangkat, Kontrak 3 tahun, Bantuan administrasi penuh hingga berangkat.',
     },
     {
       nama: 'Specified Skilled Worker / SSW (Tokutei Ginou)',
       deskripsi: 'Jalur kerja dengan kontrak lebih panjang hingga 5 tahun dan materi teknis sesuai bidang khusus.',
       durasi: '6 bulan',
       biaya: 35000000,
-      kurikulum: 'Minna no Nihongo 1 & 2, Irodori, Kaiwa, Kanji N5 & N4, Persiapan JFT Basic A2, Materi teknis bidang khusus, Sertifikat SSW, Gratis interview sampai job, Jaminan berangkat, Kontrak maks 5 tahun, Bantuan administrasi penuh.',
+      kurikulum: 'Minna no Nihongo 1 & 2, Irodori, Kaiwa, Kanji N5 & N4, Persiapan JFT Basic A2, Materi teknis bidang khusus, Sertifikat SSW, Gratis interview sampai job, Jaminan berangkat, Kontrak maks 5 tahun, Bantuan administrasi penuh hingga berangkat.',
     },
   ];
 
@@ -49,7 +49,7 @@ async function main() {
       slug: 'lpk-fuji-academy-singaraja-gerbang-impian-kerja-jepang',
       kategori: 'Profil LPK',
       thumbnail: 'https://picsum.photos/seed/fuji-1/800/600',
-      konten: `LPK Fuji Academy Bali resmi membuka cabang di Singaraja pada 16 Maret 2023, bertempat di Jl. Udayana No.168, Banjar Jawa. Peresmian dihadiri langsung oleh Kepala Dinas Tenaga Kerja Kabupaten Buleleng, Komang Sumertajaya, serta CEO Japan Care Support Indonesia, Fujii Katsuki.
+      konten: `LPK Fuji Academy Bali resmi membuka cabang di Singaraja pada 16 Maret 2023, bertempat di Jl. Udayana No.02, Banjar Jawa. Peresmian dihadiri langsung oleh Kepala Dinas Tenaga Kerja Kabupaten Buleleng, Komang Sumertajaya, serta CEO Japan Care Support Indonesia, Fujii Katsuki.
 
 Alasan pemilihan Singaraja sebagai lokasi cabang bukan tanpa dasar. Kepala LPK Fuji Academy Singaraja, Ni Kadek Dwi Wulan Dari, mengungkapkan bahwa sekitar 80% peserta didik di cabang Denpasar berasal dari Kabupaten Buleleng. Maka, membuka cabang di Bali Utara adalah langkah logis untuk mempermudah akses masyarakat setempat.
 
@@ -185,7 +185,7 @@ Dari dokumen, visa, hingga koordinasi dengan perusahaan Jepang — semua diurus 
 **7. Terdaftar Resmi sebagai Sending Organization (SO)**
 Fuji Academy Bali adalah LPK yang telah memiliki izin resmi sebagai Sending Organization (SO), P3MI, dan telah terakreditasi. Ini artinya proses penempatan kerja ke Jepang dilakukan secara legal dan terpercaya.
 
-Tertarik bergabung? Hubungi LPK Fuji Academy Singaraja di Jl. Udayana No.168, Banjar Jawa, Singaraja, atau WhatsApp ke 0811-3811-3443. Pendaftaran dibuka sepanjang tahun.`,
+Tertarik bergabung? Hubungi LPK Fuji Academy Singaraja di Jl. Udayana No.02, Banjar Jawa, Singaraja, atau WhatsApp ke 0811-3811-3443. Pendaftaran dibuka sepanjang tahun.`,
       status: 'published',
       createdAt: new Date('2024-07-01'),
     },

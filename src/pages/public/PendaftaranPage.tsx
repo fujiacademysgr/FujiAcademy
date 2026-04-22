@@ -5,7 +5,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
 import { motion, AnimatePresence } from 'motion/react';
 import { toast } from 'react-hot-toast';
-import { CheckCircle2, User, Mail, Phone, MapPin, BookOpen, Send } from 'lucide-react';
+import { CheckCircle2, User, BookOpen, Send } from 'lucide-react';
+import { cn } from '../../lib/utils';
 
 const schema = z.object({
   namaLengkap: z.string().min(3, 'Nama minimal 3 karakter'),
@@ -16,10 +17,13 @@ const schema = z.object({
   jenisKelamin: z.string().min(1, 'Pilih jenis kelamin'),
   alamat: z.string().min(5, 'Alamat minimal 5 karakter'),
   program: z.string().min(1, 'Pilih program'),
+  pilihanJob1: z.string().min(1, 'Pilih job utama'),
+  pilihanJob2: z.string().min(1, 'Pilih job alternatif'),
   motivasi: z.string().min(10, 'Motivasi minimal 10 karakter'),
 });
 
 type FormData = z.infer<typeof schema>;
+
 
 export default function PendaftaranPage() {
   const [step, setStep] = useState(1);
@@ -33,7 +37,7 @@ export default function PendaftaranPage() {
   const nextStep = async () => {
     let fields: (keyof FormData)[] = [];
     if (step === 1) fields = ['namaLengkap', 'email', 'noHp', 'tempatLahir', 'tanggalLahir', 'jenisKelamin'];
-    if (step === 2) fields = ['alamat', 'program', 'motivasi'];
+    if (step === 2) fields = ['alamat', 'program', 'pilihanJob1', 'pilihanJob2', 'motivasi'];
 
     const isValid = await trigger(fields);
     if (isValid) setStep(step + 1);
@@ -42,19 +46,38 @@ export default function PendaftaranPage() {
   const onSubmit = async (data: FormData) => {
     setIsSubmitting(true);
     try {
-      const res = await fetch('/api/pendaftar', {
+      // Kirim ke Express API (Prisma/SQLite) - sumber kebenaran yang sama dengan Admin Dashboard
+      const response = await fetch('/api/pendaftar', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
+        body: JSON.stringify({
+          namaLengkap: data.namaLengkap,
+          email: data.email,
+          noHp: data.noHp,
+          tempatLahir: data.tempatLahir,
+          tanggalLahir: data.tanggalLahir,
+          jenisKelamin: data.jenisKelamin,
+          alamat: data.alamat,
+          program: data.program,
+          pilihanJob1: data.pilihanJob1,
+          pilihanJob2: data.pilihanJob2,
+          motivasi: data.motivasi,
+        }),
       });
-      if (res.ok) {
-        setIsSuccess(true);
-        toast.success('Pendaftaran berhasil dikirim!');
-      } else {
-        toast.error('Gagal mengirim pendaftaran');
+
+      // HANYA tampilkan sukses jika server benar-benar confirm berhasil
+      if (!response.ok) {
+        const errData = await response.json().catch(() => ({}));
+        throw new Error(errData.error || `Server error: ${response.status}`);
       }
-    } catch (err) {
-      toast.error('Terjadi kesalahan server');
+
+      // Database confirmed success — sekarang aman untuk tampilkan UI sukses
+      setIsSuccess(true);
+      toast.success('Pendaftaran berhasil dikirim!');
+    } catch (err: any) {
+      console.error('Error submitting application:', err);
+      toast.error(`Gagal mendaftar: ${err.message || 'Terjadi kesalahan server. Coba lagi.'}`);
+      // isSuccess TIDAK diubah ke true — user tetap di form
     } finally {
       setIsSubmitting(false);
     }
@@ -69,7 +92,7 @@ export default function PendaftaranPage() {
             <CheckCircle2 size={48} />
           </motion.div>
           <h1 className="text-3xl font-bold text-text-dark mb-4">Pendaftaran Berhasil!</h1>
-          <p className="text-text-muted text-lg mb-8">Terima kasih telah mendaftar di LPK Fuji Academy Bali. Tim kami akan menghubungi Anda melalui WhatsApp dalam waktu 1-2 hari kerja.</p>
+          <p className="text-text-muted text-lg mb-8">Terima kasih telah mendaftar di LPK Fuji Academy Singaraja. Tim kami akan menghubungi Anda melalui WhatsApp dalam waktu 1-2 hari kerja.</p>
           <button onClick={() => window.location.href = '/'} className="bg-primary text-white px-8 py-3 rounded-full font-bold">Kembali ke Beranda</button>
         </div>
         <Footer />
@@ -80,7 +103,7 @@ export default function PendaftaranPage() {
   return (
     <div className="min-h-screen bg-gray-50">
       <Navbar />
-      
+
       <div className="max-w-4xl mx-auto py-16 px-4">
         <div className="text-center mb-12">
           <h1 className="text-3xl font-bold text-text-dark mb-4">Formulir Pendaftaran Online</h1>
@@ -155,12 +178,47 @@ export default function PendaftaranPage() {
                     <label className="block text-sm font-semibold text-text-dark mb-2">Pilih Program</label>
                     <select {...register('program')} className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-primary">
                       <option value="">Pilih Program</option>
-                      <option value="Bahasa Jepang">Bahasa Jepang (N5 - N4)</option>
-                      <option value="Persiapan Kerja">Persiapan Kerja (Tokutei Ginou)</option>
-                      <option value="Dokumen & Visa">Pengurusan Dokumen & Visa</option>
+                      <option value="Magang Kerja di Jepang (Ginou Jisshuusei)">Magang Kerja di Jepang (Ginou Jisshuusei)</option>
+                      <option value="Specified Skilled Worker / SSW (Tokutei Ginou)">Specified Skilled Worker / SSW (Tokutei Ginou)</option>
                     </select>
                     {errors.program && <p className="text-red-500 text-xs mt-1">{errors.program.message}</p>}
                   </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-semibold text-text-dark mb-2">Pilihan Job Utama (Prioritas 1)</label>
+                      <select {...register('pilihanJob1')} className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-primary">
+                        <option value="">Pilih Job Utama</option>
+                        <option value="Kaigo (Caregiver)">Kaigo (Caregiver)</option>
+                        <option value="Konstruksi">Konstruksi</option>
+                        <option value="Pengolahan Makanan">Pengolahan Makanan</option>
+                        <option value="Building Cleaning">Building Cleaning</option>
+                        <option value="Manufaktur">Manufaktur</option>
+                        <option value="Pertanian">Pertanian</option>
+                        <option value="Peternakan">Peternakan</option>
+                        <option value="Perhotelan">Perhotelan</option>
+                        <option value="Restoran">Restoran</option>
+                      </select>
+                      {errors.pilihanJob1 && <p className="text-red-500 text-xs mt-1">{errors.pilihanJob1.message}</p>}
+                    </div>
+                    <div>
+                      <label className="block text-sm font-semibold text-text-dark mb-2">Pilihan Job Alternatif (Prioritas 2)</label>
+                      <select {...register('pilihanJob2')} className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-primary">
+                        <option value="">Pilih Job Alternatif</option>
+                        <option value="Kaigo (Caregiver)">Kaigo (Caregiver)</option>
+                        <option value="Konstruksi">Konstruksi</option>
+                        <option value="Pengolahan Makanan">Pengolahan Makanan</option>
+                        <option value="Building Cleaning">Building Cleaning</option>
+                        <option value="Manufaktur">Manufaktur</option>
+                        <option value="Pertanian">Pertanian</option>
+                        <option value="Peternakan">Peternakan</option>
+                        <option value="Perhotelan">Perhotelan</option>
+                        <option value="Restoran">Restoran</option>
+                      </select>
+                      {errors.pilihanJob2 && <p className="text-red-500 text-xs mt-1">{errors.pilihanJob2.message}</p>}
+                    </div>
+                  </div>
+
                   <div>
                     <label className="block text-sm font-semibold text-text-dark mb-2">Motivasi Kerja ke Jepang</label>
                     <textarea {...register('motivasi')} className="w-full px-4 py-3 rounded-xl border border-gray-200 outline-none focus:ring-2 focus:ring-primary h-32" placeholder="Ceritakan alasan Anda ingin belajar dan bekerja di Jepang"></textarea>
@@ -197,5 +255,3 @@ export default function PendaftaranPage() {
     </div>
   );
 }
-
-import { cn } from '../../lib/utils';

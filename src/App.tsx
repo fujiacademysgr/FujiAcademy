@@ -18,11 +18,21 @@ import AdminPendaftar from './pages/admin/AdminPendaftar';
 import AdminProgram from './pages/admin/AdminProgram';
 import AdminBlog from './pages/admin/AdminBlog';
 import AdminGaleri from './pages/admin/AdminGaleri';
+import AdminPesan from './pages/admin/AdminPesan';
 import AdminPengaturan from './pages/admin/AdminPengaturan';
 import AdminLayout from './components/admin/AdminLayout';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { isAuthenticated } = useAuth();
+  const { isAuthenticated, isLoading } = useAuth();
+  
+  if (isLoading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-slate-50">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+      </div>
+    );
+  }
+
   return isAuthenticated ? <>{children}</> : <Navigate to="/admin/login" />;
 }
 
@@ -51,11 +61,13 @@ export default function App() {
               </ProtectedRoute>
             }
           >
-            <Route index element={<AdminDashboard />} />
+            <Route index element={<Navigate to="/admin/dashboard" replace />} />
+            <Route path="dashboard" element={<AdminDashboard />} />
             <Route path="pendaftar" element={<AdminPendaftar />} />
             <Route path="program" element={<AdminProgram />} />
             <Route path="blog" element={<AdminBlog />} />
             <Route path="galeri" element={<AdminGaleri />} />
+            <Route path="pesan" element={<AdminPesan />} />
             <Route path="pengaturan" element={<AdminPengaturan />} />
           </Route>
         </Routes>

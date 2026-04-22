@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
-import { LayoutDashboard, Users, BookOpen, FileText, Image, Settings, LogOut, ChevronLeft, ChevronRight } from 'lucide-react';
+import { LayoutDashboard, Users, BookOpen, FileText, Image, Settings, LogOut, ChevronLeft, ChevronRight, Mail } from 'lucide-react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { cn } from '../../lib/utils';
 
@@ -12,11 +12,11 @@ export default function AdminLayout() {
   const [isCollapsed, setIsCollapsed] = React.useState(false);
 
   const menuItems = [
-    { name: 'Dashboard', icon: LayoutDashboard, href: '/admin' },
+    { name: 'Dashboard', icon: LayoutDashboard, href: '/admin/dashboard' },
     { name: 'Pendaftar', icon: Users, href: '/admin/pendaftar' },
-    { name: 'Program', icon: BookOpen, href: '/admin/program' },
     { name: 'Blog', icon: FileText, href: '/admin/blog' },
     { name: 'Galeri', icon: Image, href: '/admin/galeri' },
+    { name: 'Pesan Masuk', icon: Mail, href: '/admin/pesan' },
     { name: 'Pengaturan', icon: Settings, href: '/admin/pengaturan' },
   ];
 

@@ -21,10 +21,10 @@ const Navbar = () => {
         <div className="flex justify-between h-20">
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">F</div>
+              <img src="/fujilogo.png" alt="Logo LPK Fuji Academy" className="h-10 w-auto object-contain" />
               <div className="flex flex-col">
                 <span className="text-text-dark font-bold text-lg leading-tight">LPK FUJI ACADEMY</span>
-                <span className="text-primary text-xs font-medium tracking-wider">SINGARAJA BRANCH</span>
+                <span className="text-blue-600 text-sm">Cabang Singaraja</span>
               </div>
             </Link>
           </div>
@@ -104,8 +104,8 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
           <div className="col-span-1 md:col-span-1">
             <div className="flex items-center space-x-2 mb-6">
-              <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white font-bold text-xl">F</div>
-              <span className="font-bold text-xl">FUJI ACADEMY</span>
+              <img src="/fujilogo.png" alt="Logo LPK Fuji Academy" className="h-10 w-auto object-contain" />
+              <span className="font-bold text-xl">Fuji Academy Singaraja</span>
             </div>
             <p className="text-gray-400 text-sm leading-relaxed">
               Lembaga Pelatihan Kerja spesialis bahasa Jepang dan penempatan kerja resmi ke Jepang. Membantu mewujudkan impian karir Anda di Negeri Sakura.
@@ -127,7 +127,7 @@ const Footer = () => {
             <ul className="space-y-4 text-gray-400 text-sm">
               <li className="flex items-start space-x-3">
                 <MapPin size={18} className="text-primary shrink-0" />
-                <span>Jl. Udayana No.168, Banjar Jawa, Kec. Buleleng, Kab. Buleleng, Bali 81113</span>
+                <span>Jl. Udayana No.02, Banjar Jawa, Kec. Buleleng, Kab. Buleleng, Bali 81113</span>
               </li>
               <li className="flex items-center space-x-3">
                 <Phone size={18} className="text-primary shrink-0" />
@@ -139,16 +139,16 @@ const Footer = () => {
           <div>
             <h4 className="font-bold text-lg mb-6">Ikuti Kami</h4>
             <div className="flex space-x-4">
-              <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+              <a href="https://www.instagram.com/lpkfujiacademy/" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
                 <Instagram size={20} />
               </a>
-              <a href="#" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
+              <a href="https://www.facebook.com/LPKFujiAcademyBali/?locale=id_ID" target="_blank" rel="noopener noreferrer" className="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-primary transition-colors">
                 <Facebook size={20} />
               </a>
             </div>
           </div>
         </div>
-        
+
         <div className="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-500 text-xs">
           <p>© 2024 LPK Fuji Academy Bali — Cabang Singaraja. All rights reserved.</p>
           <div className="flex space-x-6 mt-4 md:mt-0">

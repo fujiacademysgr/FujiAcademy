@@ -29,9 +29,11 @@ model Pendaftar {
   email        String
   alamat       String
   program      String
+  pilihanJob1  String    @default("")
+  pilihanJob2  String    @default("")
   motivasi     String
   fotoUrl      String?
-  status       String    @default("pending")
+  status       String    @default("Menunggu")
   deletedAt    DateTime?
   createdAt    DateTime  @default(now())
   updatedAt    DateTime  @updatedAt
@@ -49,15 +51,19 @@ model Program {
 }
 
 model Artikel {
-  id        String   @id @default(cuid())
-  judul     String
-  slug      String   @unique
-  kategori  String
-  thumbnail String?
-  konten    String
-  status    String   @default("draft")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  id             String    @id @default(cuid())
+  judul          String
+  slug           String    @unique
+  kategori       String
+  thumbnail      String?
+  konten         String
+  excerpt        String?
+  penulis        String?
+  tags           String?   // Simpan sebagai string dipisah koma atau JSON string
+  status         String    @default("draft")
+  tanggalPublish DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
 }
 
 model Galeri {
@@ -66,6 +72,15 @@ model Galeri {
   altText   String
   kategori  String
   urutan    Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model Pesan {
+  id        String   @id @default(cuid())
+  nama      String
+  kontak    String
+  pesan     String
+  isRead    Boolean  @default(false)
   createdAt DateTime @default(now())
 }
 
